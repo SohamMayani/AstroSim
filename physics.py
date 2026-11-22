@@ -6,14 +6,16 @@ from OpenGL.GLU import *
 import numpy as np
 import math
 
+# Importing from files
+from constants import const
 
-class PhysicalObjects:
+class PhysicalObjects():
 
     # Construction
-    def __init__(self, position=None, momentum=None, size=1):
+    def __init__(self, position=None, velocity=None, mass=None):
         self._position = self.initialVector(position, "position")
-        self._momentum = self.initialVector(momentum, "momentum")
-        self._mass = size ** 3
+        self._velocity = self.initialVector(velocity, "velocity")
+        self._mass = self.initialScalar(mass, "mass")
 
     # Static Methods for initialization
     @staticmethod
@@ -27,13 +29,26 @@ class PhysicalObjects:
             for i in range(len(vector)):
                 v0.append(vector[i])
         return v0
-    
+
+    @staticmethod
+    def initialScalar(scalar, scalarType):
+        if (scalarType == "mass"):
+            if (scalar is None):
+                return const.mass_sun
+            else:
+                return scalar
+            
     # Update Astronomical Object
-    def updateAstro(self, centerOfMass):
-        gravDist = self.subtractVector(centerOfMass.get_position, self.get_position)
-        self._momentum = self.addVector(self._momentum, self.scaleVector(gravDist, 1 / (self.normOfVector(gravDist) ** 2)))
-        self._position = self.addVector(self._position, self._momentum)
-        # self._momentum = self.addVector(self._momentum, self.scaleVector(self._position, -0.001))
+    def updateAstro(self, otherObj):
+        # Calculating Gravitational Force
+        # gravDist = self.subtractVector(otherObj.get_position, self.get_position)
+        gravRadius = self.normOfVector(self.directionTo(otherObj, self))
+        gravAcceleration = (const.gravity * otherObj.get_mass) / (gravRadius ** 2)
+        self._velocity = self.addVector(self._velocity, self.scaleVector(self.normalizeVector(self.directionTo(otherObj, self)), gravAcceleration))
+        self._position = self.addVector(self._position, self._velocity)
+
+        # self._velocity = self.addVector(self._velocity, self.scaleVector(self.scaleVector(gravDist, 1 / (self.normOfVector(gravDist) ** 2)), 1 / self.get_mass))
+        # self._velocity = self.addVector(self._velocity, self.scaleVector(self._position, -0.001))
 
     # Static Methods
     # Vector changes
@@ -104,8 +119,8 @@ class PhysicalObjects:
         return self._position
 
     @property
-    def get_momentum(self):
-        return self._momentum
+    def get_velocity(self):
+        return self._velocity
 
     @property
     def get_mass(self):

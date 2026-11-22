@@ -32,7 +32,7 @@ class Camera(PhysicalObjects):
     # Update Camera
     # Update render
     def updateCam(self):
-        print (f"{self.update_cam_dir()[0]}, {self.update_cam_dir()[1]}, {self.update_cam_dir()[2]}")
+        # print (f"{self.update_cam_dir()[0]}, {self.update_cam_dir()[1]}, {self.update_cam_dir()[2]}")
         glRotatef(1, self.update_cam_dir()[0], self.update_cam_dir()[1], self.update_cam_dir()[2])
         # print(f"{self.update_cam_pos()[0]}, {self.update_cam_pos()[1]}, {self.update_cam_pos()[2]}")
         glTranslatef(self.update_cam_pos()[0], self.update_cam_pos()[1], self.update_cam_pos()[2])

@@ -9,6 +9,7 @@ import math
 # Importing from files
 from shapes import *
 from physics import *
+from constants import const
 
 
 class AstronomicalObject(PhysicalObjects):
@@ -22,7 +23,7 @@ class AstronomicalObject(PhysicalObjects):
     }
     
     # Construction
-    def __init__(self, name, shape="cube", size=1, position=None, momentum=None):
+    def __init__(self, name, shape="cube", mass=const.mass_sun, size=1, position=None, velocity=None):
         if (not isinstance(name, str)):
             raise TypeError(f"Creating a {self._classification} requires a name")
         if (not isinstance(size, (int, float))):
@@ -34,7 +35,7 @@ class AstronomicalObject(PhysicalObjects):
         self._shape = self.shapeDict[shape]()
         self._size = size
         self._edges = np.array(self._shape.edges, dtype=float)
-        super().__init__(position, momentum, self._size)
+        super().__init__(position, velocity, mass)
 
     # Instance Methods
     # Draw Astronomical Object
@@ -54,14 +55,13 @@ class AstronomicalObject(PhysicalObjects):
         return self._classification
 
     @property
-    def size(self):
+    def get_size(self):
         return self._size
 
-    @size.setter
-    def set_size(self, newSize):
-        if (not isinstance(newSize, (int, float))):
-            raise TypeError(f"Chaning the size of {self._name} requires an integer or float")
-        self._size = newSize
+    @property
+    def get_shape(self):
+        return self._shape
+
 
 class Star(AstronomicalObject):
     # Construction
