@@ -36,7 +36,7 @@ def main():
     test2 = Planet("Earth", "cube", const("mass_earth"), 240 * const("radius_earth"), [const("dist_au"), 0, 0], [0, 4.5 * (10 ** 6), 0])
     test3 = Moon("Moon", "octahedron", const("mass_moon"), 500 * const("radius_moon"), [const("dist_au") - const("dist_earthmoon"), 0, 0], [0, 4.4 * (10 ** 6), 0])
     test4 = Planet("Mercury", "cube", const("mass_mercury"), 240 * const("radius_mercury"), [const("dist_mercury"), 0, 0], [0, 5.3  * (10 ** 6), 0])
-    test5 = Planet("Venus", "cube", const("mass_venus"), 240 * const("radius_venus"), [-const("dist_venus"), 0, 0], [0, -5  * (10 ** 6), 0])
+    test5 = Planet("Venus", "cube", const("mass_venus"), 240 * const("radius_venus"), [-const("dist_venus"), 0, 0], [0, -3.535  * (10 ** 6), -3.535 * (10 ** 6)])
     test6 = Planet("Mars", "cube", const("mass_mars"), 240 * const("radius_mars"), [const("dist_mars"), 0, 0], [0, 3.1  * (10 ** 6), 0])
     # test7 = Planet("Jupiter", "octahedron", const("mass_jupiter"), 100 * const("radius_jupiter"), [-const("dist_jupiter"), 0, 0], [0, -0.48  * (10 ** 6), 0])
     # test8 = Planet("Saturn", "octahedron", const("mass_saturn"), 100 * const("radius_saturn"), [const("dist_saturn"), 0, 0], [0, 0.36 * (10 ** 6), 0])
