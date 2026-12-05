@@ -98,3 +98,38 @@ class Cube(Shape):
                 for z in (-1, 1):
                     cube.append([x, y, z])
         return cube
+
+class Octahedron(Shape):
+    def __init__(self):
+        super().__init__("octahedron", self.createOctahedron())
+
+    def createOctahedron(self):
+        octahedron = []
+        Id = [[1, 0, 0], [0, 1, 0], [0, 0, 1]]
+        for i in range(0, 3):
+            for j in (-1, 1):
+                x = Id[i][0] * j
+                y = Id[i][1] * j
+                z = Id[i][2] * j
+                octahedron.append([x, y, z])
+        return octahedron
+
+class Point(Shape):
+    def __init__(self):
+        super().__init__("point", self.createPoint())
+
+    
+    def createPoint(self):
+        point = []
+        Id = [[1, 0, 0], [0, 1, 0], [0, 0, 1]]
+        for i in range(0, 3):
+            for j in (-1, 1):
+                x = Id[i][0] * j
+                y = Id[i][1] * j
+                z = Id[i][2] * j
+                point.append([x, y, z])
+        return point
+
+    @property
+    def edges(self):
+        return self._vertices
