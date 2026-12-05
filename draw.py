@@ -10,6 +10,7 @@ import math
 from shapes import *
 from physics import PhysicalObjects as physo
 from astroObjects import *
+from runtime import runtimeConst as const
 
 class Draw:
     # Constuction
@@ -20,18 +21,18 @@ class Draw:
     @staticmethod
     def obj(astroObj):
 
-        # # Determining color
-        # color = [1.0, 0.0, 1.0 - color[0]]
-        # colorR = color[0]
-        # colorG = color[1]
-        # colorB = color[2]
-        # glColor4f(colorR, colorG, colorB, 1.0)
-
         glBegin(GL_LINES)
+
+        # Determining color
+        color = [1.0, 1.0, 1.0]
+        colorB = color[2] * (0.999 ** ((1/3200) * astroObj.normOfVector(astroObj.get_velocity)))
+        colorR = color[0] - (colorB ** (1/4))
+        colorG = color[1] * 0.15
+        glColor4f(colorR, colorG, colorB, 1.0)
 
         # Drawing lines
         for i in range(0, len(astroObj.get_shape.edges)):
-            glVertex3fv(physo.addVector(physo.scaleVector(astroObj.get_shape.edges[i], astroObj._size), astroObj.get_position))
+            glVertex3fv(physo.addVector(physo.scaleVector(astroObj.get_shape.edges[i], astroObj._size * const.get_scale), astroObj.scaleVector(astroObj.get_position, const.get_scale)))
 
         glEnd()
 

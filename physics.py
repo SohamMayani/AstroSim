@@ -7,9 +7,9 @@ import numpy as np
 import math
 
 # Importing from files
-from constants import const
+from runtime import runtimeConst as const
 
-class PhysicalObjects():
+class PhysicalObjects:
 
     # Construction
     def __init__(self, position=None, velocity=None, mass=None):
@@ -34,21 +34,22 @@ class PhysicalObjects():
     def initialScalar(scalar, scalarType):
         if (scalarType == "mass"):
             if (scalar is None):
-                return const.mass_sun
+                return const("mass_sun")
             else:
                 return scalar
             
     # Update Astronomical Object
-    def updateAstro(self, otherObj):
-        # Calculating Gravitational Force
-        # gravDist = self.subtractVector(otherObj.get_position, self.get_position)
-        gravRadius = self.normOfVector(self.directionTo(otherObj, self))
-        gravAcceleration = (const.gravity * otherObj.get_mass) / (gravRadius ** 2)
-        self._velocity = self.addVector(self._velocity, self.scaleVector(self.normalizeVector(self.directionTo(otherObj, self)), gravAcceleration))
-        self._position = self.addVector(self._position, self._velocity)
+    # Update velocity
+    def updateVelocity(self, otherObj):
+                # Calculating Gravitational Force
+        gravRadius = self.normOfVector(self.directionTo(otherObj, self)) * const.get_scale
+        gravAcceleration = (const("eq_gravity") * otherObj.get_mass * const.get_scale) / (gravRadius ** 2)
 
-        # self._velocity = self.addVector(self._velocity, self.scaleVector(self.scaleVector(gravDist, 1 / (self.normOfVector(gravDist) ** 2)), 1 / self.get_mass))
-        # self._velocity = self.addVector(self._velocity, self.scaleVector(self._position, -0.001))
+        self._velocity = self.addVector(self.get_velocity, self.scaleVector(self.normalizeVector(self.directionTo(otherObj, self)), gravAcceleration * const.get_time))
+
+    # Update position
+    def updatePosition(self):
+        self._position = self.addVector(self.get_position, self.scaleVector(self.get_velocity, const.get_time))
 
     # Static Methods
     # Vector changes

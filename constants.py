@@ -7,13 +7,13 @@ import numpy as np
 import math
 from dataclasses import dataclass, fields
 
+
 # Physical Constants
-@dataclass(frozen=True, slots=True)
+@dataclass (frozen=True, slots=True)
 class PhysicalConstants:
-    _scale = 10.0 ** -5
 
     # Equation Constants
-    gravity: float = 6.67 * (10 ** -11)
+    eq_gravity: float = 6.67 * (10 ** -11)
 
     # Mass constants
     mass_sun: float = 1.9884 * (10 ** 30)
@@ -51,8 +51,8 @@ class PhysicalConstants:
     radius_uranus: float = 2.5362 * (10 ** 7)
     radius_neptune: float = 2.4622 * (10 ** 7)
 
-    def __post_init__(self):
-        for constant in fields(self):
-            object.__setattr__(self, constant.name, getattr(self, constant.name) * self._scale)
+    # def __post_init__(self):
+    #     for constant in fields(self):
+    #         object.__setattr__(self, constant.name, getattr(self, constant.name) * self._scale)
 
-const = PhysicalConstants()
+defaultConstants = PhysicalConstants()

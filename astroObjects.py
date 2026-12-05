@@ -9,7 +9,7 @@ import math
 # Importing from files
 from shapes import *
 from physics import *
-from constants import const
+from runtime import runtimeConst as const
 
 
 class AstronomicalObject(PhysicalObjects):
@@ -23,7 +23,7 @@ class AstronomicalObject(PhysicalObjects):
     }
     
     # Construction
-    def __init__(self, name, shape="cube", mass=const.mass_sun, size=1, position=None, velocity=None):
+    def __init__(self, name, shape="cube", mass=const("mass_sun"), size=1, position=None, velocity=None):
         if (not isinstance(name, str)):
             raise TypeError(f"Creating a {self._classification} requires a name")
         if (not isinstance(size, (int, float))):
